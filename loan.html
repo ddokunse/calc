@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대출 이자 계산기 (원리금균등·원금균등·만기일시) | 똑똑계산기</title><meta name="description" content="대출금액·금리·기간으로 상환 방식별 월 상환액과 총이자를 비교합니다."><link rel="canonical" href="https://ediiekim86-rgb.github.io/calc/loan.html">
+<meta property="og:title" content="대출 이자 계산기 (원리금균등·원금균등·만기일시)"><meta property="og:description" content="대출금액·금리·기간으로 상환 방식별 월 상환액과 총이자를 비교합니다."><meta property="og:type" content="website"><meta property="og:url" content="https://ediiekim86-rgb.github.io/calc/loan.html">
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "원리금균등과 원금균등 중 무엇이 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "총이자는 원금균등이 더 적습니다. 대신 초반 월 상환액이 커서, 매달 같은 금액을 내고 싶다면 원리금균등이 편합니다."}}, {"@type": "Question", "name": "중도상환수수료도 계산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 계산기는 약정대로 상환할 때의 이자만 보여 줍니다."}}]}</script><!-- ADSENSE_HEAD --></head><body>
+<header><div class="w"><a href="./"><b>똑똑계산기</b></a><a href="./#all">전체 계산기</a></div></header>
+<main><div class="w"><h1>대출 이자 계산기 (원리금균등·원금균등·만기일시)</h1><p class="lead">대출금액·금리·기간으로 상환 방식별 월 상환액과 총이자를 비교합니다.</p><div class="card"><label>대출 금액 (원)</label><input id="p" inputmode="numeric" value="100,000,000">
+<div class="row"><div><label>연 금리 (%)</label><input type="number" id="r" value="4.5" step="0.01"></div><div><label>기간 (개월)</label><input type="number" id="n" value="360"></div></div>
+<button onclick="c()">계산하기</button><div class="res" id="o"></div></div><div class="ad"><!-- 광고 자리: 애드센스 승인 후 코드 삽입 --></div>
+<div class="card faq"><h2 style="font-size:18px;margin:0">자주 묻는 질문</h2><h3>원리금균등과 원금균등 중 무엇이 유리한가요?</h3><p>총이자는 원금균등이 더 적습니다. 대신 초반 월 상환액이 커서, 매달 같은 금액을 내고 싶다면 원리금균등이 편합니다.</p><h3>중도상환수수료도 계산되나요?</h3><p>아니요. 이 계산기는 약정대로 상환할 때의 이자만 보여 줍니다.</p></div>
+<div class="card"><b>다른 계산기</b><div class="grid" style="margin-top:10px"><a href="char-count.html"><b>글자수 세기</b><small>자기소개서·블로그 글의 글자수를 공백 포함/제외, 바이트, 단어, 원…</small></a><a href="age.html"><b>만 나이 계산기</b><small>생년월일만 넣으면 만 나이, 연 나이, 다음 생일까지 남은 날, 살아…</small></a><a href="dday.html"><b>D-day 계산기</b><small>시험일·기념일까지 남은 날짜를 계산하고, 특정 날짜로부터 N일 후·전…</small></a><a href="pyeong.html"><b>평수 계산기</b><small>아파트 평수를 제곱미터로, 제곱미터를 평으로 바로 변환합니다. 전용·…</small></a><a href="severance.html"><b>퇴직금 계산기</b><small>입사일·퇴사일과 최근 3개월 급여로 법정 퇴직금 예상액을 계산합니다.…</small></a><a href="loan.html"><b>대출 이자 계산기</b><small>대출금액·금리·기간으로 상환 방식별 월 상환액과 총이자를 비교합니다.…</small></a><a href="percent.html"><b>퍼센트 계산기</b><small>A의 B%는 얼마인지, A는 B의 몇 %인지, A에서 B로 몇 % 올…</small></a></div></div>
+<script>
+const $=s=>document.querySelector(s);const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const num=v=>parseFloat(String(v).replace(/,/g,''))||0;const show=(id,html)=>{const e=$(id);e.innerHTML=html;e.classList.add('on')};
+const d=s=>{const [y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd)};const DAY=86400000;
+const diffDays=(a,b)=>Math.round((d(b)-d(a))/DAY);const fmt=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+document.querySelectorAll('input[type=date][data-today]').forEach(e=>e.value=fmt(new Date()));
+function c(){const P=num($('#p').value),r=num($('#r').value)/1200,n=Math.max(1,Math.round(num($('#n').value)));
+const m1=r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;const i1=m1*n-P;const f2=P/n+P*r;const i2=P*r*(n+1)/2;const i3=P*r*n;
+show('#o',`<table style="width:100%;border-collapse:collapse"><tr><th align=left>방식</th><th align=right>월 상환액</th><th align=right>총 이자</th></tr>
+<tr><td>원리금균등</td><td align=right>${won(m1)}</td><td align=right>${won(i1)}</td></tr><tr><td>원금균등</td><td align=right>첫 달 ${won(f2)}</td><td align=right>${won(i2)}</td></tr>
+<tr><td>만기일시</td><td align=right>${won(P*r)}</td><td align=right>${won(i3)}</td></tr></table><p class="note">총이자는 원금균등이 가장 적고, 매달 부담은 원리금균등이 일정합니다.</p>`)}</script></div></main>
+<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer></body></html>

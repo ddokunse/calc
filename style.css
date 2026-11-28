@@ -1,0 +1,20 @@
+
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1f;--sub:#6b6b70;--line:#e3e3e0;--acc:#2f6fed;--accbg:#eef3fe}
+@media(prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1e21;--ink:#ececee;--sub:#a0a0a8;--line:#333338;--acc:#7aa2ff;--accbg:#1f2a44}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--line);background:var(--card)}header .w{display:flex;justify-content:space-between;align-items:center;height:56px}
+header b{font-size:18px}.w{max-width:760px;margin:0 auto;padding:0 18px}
+main{padding:24px 0 48px}h1{font-size:26px;margin:4px 0 6px}p.lead{color:var(--sub);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+label{display:block;font-size:14px;color:var(--sub);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:200px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+button{font:inherit;font-weight:600;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 18px;margin-top:14px;cursor:pointer}
+.res{background:var(--accbg);border-radius:12px;padding:16px;margin-top:16px;display:none}.res.on{display:block}
+.big{font-size:28px;font-weight:700}.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}.kv span:nth-child(odd){color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink)}
+.grid a small{display:block;color:var(--sub)}.ad{min-height:0;margin:18px 0}
+.faq h3{font-size:16px;margin:16px 0 4px}footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px;padding:20px 0}
+.note{font-size:13px;color:var(--sub)}

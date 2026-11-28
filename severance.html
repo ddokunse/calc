@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퇴직금 계산기 | 똑똑계산기</title><meta name="description" content="입사일·퇴사일과 최근 3개월 급여로 법정 퇴직금 예상액을 계산합니다. 상여금·연차수당 반영."><link rel="canonical" href="https://ediiekim86-rgb.github.io/calc/severance.html">
+<meta property="og:title" content="퇴직금 계산기"><meta property="og:description" content="입사일·퇴사일과 최근 3개월 급여로 법정 퇴직금 예상액을 계산합니다. 상여금·연차수당 반영."><meta property="og:type" content="website"><meta property="og:url" content="https://ediiekim86-rgb.github.io/calc/severance.html">
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "퇴직금은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "1일 평균임금 × 30일 × (재직일수 ÷ 365)입니다. 1일 평균임금은 퇴직 전 3개월 임금총액(상여금·연차수당은 연간액의 3/12 반영)을 그 기간 일수로 나눈 값입니다."}}, {"@type": "Question", "name": "1년 미만 근무하면 퇴직금이 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "근로자퇴직급여 보장법상 계속근로기간 1년 이상, 4주 평균 주 15시간 이상 근무해야 지급 대상입니다."}}, {"@type": "Question", "name": "이 결과가 정확한 금액인가요?", "acceptedAnswer": {"@type": "Answer", "text": "참고용 예상액입니다. 정확한 금액은 회사 급여 담당자나 고용노동부 퇴직금 계산기로 확인하세요."}}]}</script><!-- ADSENSE_HEAD --></head><body>
+<header><div class="w"><a href="./"><b>똑똑계산기</b></a><a href="./#all">전체 계산기</a></div></header>
+<main><div class="w"><h1>퇴직금 계산기</h1><p class="lead">입사일·퇴사일과 최근 3개월 급여로 법정 퇴직금 예상액을 계산합니다. 상여금·연차수당 반영.</p><div class="card"><div class="row"><div><label>입사일</label><input type="date" id="s" value="2022-03-02"></div><div><label>마지막 근무일</label><input type="date" id="e" data-today></div></div>
+<label>최근 3개월 급여 총액 (세전, 원)</label><input id="w" inputmode="numeric" value="9,000,000">
+<div class="row"><div><label>연간 상여금 (원)</label><input id="bo" inputmode="numeric" value="0"></div><div><label>연간 연차수당 (원)</label><input id="an" inputmode="numeric" value="0"></div></div>
+<button onclick="c()">퇴직금 계산</button><div class="res" id="r"></div></div><div class="ad"><!-- 광고 자리: 애드센스 승인 후 코드 삽입 --></div>
+<div class="card faq"><h2 style="font-size:18px;margin:0">자주 묻는 질문</h2><h3>퇴직금은 어떻게 계산하나요?</h3><p>1일 평균임금 × 30일 × (재직일수 ÷ 365)입니다. 1일 평균임금은 퇴직 전 3개월 임금총액(상여금·연차수당은 연간액의 3/12 반영)을 그 기간 일수로 나눈 값입니다.</p><h3>1년 미만 근무하면 퇴직금이 없나요?</h3><p>근로자퇴직급여 보장법상 계속근로기간 1년 이상, 4주 평균 주 15시간 이상 근무해야 지급 대상입니다.</p><h3>이 결과가 정확한 금액인가요?</h3><p>참고용 예상액입니다. 정확한 금액은 회사 급여 담당자나 고용노동부 퇴직금 계산기로 확인하세요.</p></div>
+<div class="card"><b>다른 계산기</b><div class="grid" style="margin-top:10px"><a href="char-count.html"><b>글자수 세기</b><small>자기소개서·블로그 글의 글자수를 공백 포함/제외, 바이트, 단어, 원…</small></a><a href="age.html"><b>만 나이 계산기</b><small>생년월일만 넣으면 만 나이, 연 나이, 다음 생일까지 남은 날, 살아…</small></a><a href="dday.html"><b>D-day 계산기</b><small>시험일·기념일까지 남은 날짜를 계산하고, 특정 날짜로부터 N일 후·전…</small></a><a href="pyeong.html"><b>평수 계산기</b><small>아파트 평수를 제곱미터로, 제곱미터를 평으로 바로 변환합니다. 전용·…</small></a><a href="severance.html"><b>퇴직금 계산기</b><small>입사일·퇴사일과 최근 3개월 급여로 법정 퇴직금 예상액을 계산합니다.…</small></a><a href="loan.html"><b>대출 이자 계산기</b><small>대출금액·금리·기간으로 상환 방식별 월 상환액과 총이자를 비교합니다.…</small></a><a href="percent.html"><b>퍼센트 계산기</b><small>A의 B%는 얼마인지, A는 B의 몇 %인지, A에서 B로 몇 % 올…</small></a></div></div>
+<script>
+const $=s=>document.querySelector(s);const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const num=v=>parseFloat(String(v).replace(/,/g,''))||0;const show=(id,html)=>{const e=$(id);e.innerHTML=html;e.classList.add('on')};
+const d=s=>{const [y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd)};const DAY=86400000;
+const diffDays=(a,b)=>Math.round((d(b)-d(a))/DAY);const fmt=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+document.querySelectorAll('input[type=date][data-today]').forEach(e=>e.value=fmt(new Date()));
+function c(){const s=$('#s').value,e=$('#e').value;const work=diffDays(s,e)+1;const end=d(e);end.setDate(end.getDate()+1);
+const st=new Date(end);st.setMonth(st.getMonth()-3);const days=Math.round((end-st)/DAY);
+const tot=num($('#w').value)+num($('#bo').value)*3/12+num($('#an').value)*3/12;const avg=tot/days;const pay=avg*30*work/365;
+if(work<365){show('#r','<b>재직 기간이 1년 미만이면 법정 퇴직금 지급 대상이 아닙니다.</b> (재직 '+work+'일)');return}
+show('#r',`<div class="big">${won(pay)}</div><div class="kv"><span>재직일수</span><b>${work.toLocaleString()}일</b><span>3개월 일수</span><b>${days}일</b>
+<span>1일 평균임금</span><b>${won(avg)}</b></div><p class="note">세전 금액입니다. 1일 평균임금이 통상임금보다 적으면 통상임금으로 계산하며, 퇴직소득세가 공제됩니다.</p>`)}</script></div></main>
+<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer></body></html>

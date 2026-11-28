@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ediiekim86-rgb.github.io/calc/sitemap.xml

@@ -1,0 +1,21 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퍼센트 계산기 (비율·증감률) | 똑똑계산기</title><meta name="description" content="A의 B%는 얼마인지, A는 B의 몇 %인지, A에서 B로 몇 % 올랐는지 한 번에 계산합니다."><link rel="canonical" href="https://ediiekim86-rgb.github.io/calc/percent.html">
+<meta property="og:title" content="퍼센트 계산기 (비율·증감률)"><meta property="og:description" content="A의 B%는 얼마인지, A는 B의 몇 %인지, A에서 B로 몇 % 올랐는지 한 번에 계산합니다."><meta property="og:type" content="website"><meta property="og:url" content="https://ediiekim86-rgb.github.io/calc/percent.html">
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "할인율은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "③에 원래 가격을 A, 할인 후 가격을 B로 넣으면 ▼ 표시와 함께 할인율이 나옵니다."}}, {"@type": "Question", "name": "퍼센트와 퍼센트포인트는 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 금리가 3%에서 4%로 오르면 1%포인트 상승이지만, 비율로는 약 33% 상승입니다."}}]}</script><!-- ADSENSE_HEAD --></head><body>
+<header><div class="w"><a href="./"><b>똑똑계산기</b></a><a href="./#all">전체 계산기</a></div></header>
+<main><div class="w"><h1>퍼센트 계산기 (비율·증감률)</h1><p class="lead">A의 B%는 얼마인지, A는 B의 몇 %인지, A에서 B로 몇 % 올랐는지 한 번에 계산합니다.</p><div class="card"><label>① A의 B%는?</label><div class="row"><input id="a1" type="number" value="50000"><input id="b1" type="number" value="15"></div><div class="res on" id="r1"></div>
+<label>② A는 B의 몇 %?</label><div class="row"><input id="a2" type="number" value="30"><input id="b2" type="number" value="120"></div><div class="res on" id="r2"></div>
+<label>③ A에서 B로 변하면 몇 % 증감?</label><div class="row"><input id="a3" type="number" value="80000"><input id="b3" type="number" value="100000"></div><div class="res on" id="r3"></div></div><div class="ad"><!-- 광고 자리: 애드센스 승인 후 코드 삽입 --></div>
+<div class="card faq"><h2 style="font-size:18px;margin:0">자주 묻는 질문</h2><h3>할인율은 어떻게 계산하나요?</h3><p>③에 원래 가격을 A, 할인 후 가격을 B로 넣으면 ▼ 표시와 함께 할인율이 나옵니다.</p><h3>퍼센트와 퍼센트포인트는 다른가요?</h3><p>네. 금리가 3%에서 4%로 오르면 1%포인트 상승이지만, 비율로는 약 33% 상승입니다.</p></div>
+<div class="card"><b>다른 계산기</b><div class="grid" style="margin-top:10px"><a href="char-count.html"><b>글자수 세기</b><small>자기소개서·블로그 글의 글자수를 공백 포함/제외, 바이트, 단어, 원…</small></a><a href="age.html"><b>만 나이 계산기</b><small>생년월일만 넣으면 만 나이, 연 나이, 다음 생일까지 남은 날, 살아…</small></a><a href="dday.html"><b>D-day 계산기</b><small>시험일·기념일까지 남은 날짜를 계산하고, 특정 날짜로부터 N일 후·전…</small></a><a href="pyeong.html"><b>평수 계산기</b><small>아파트 평수를 제곱미터로, 제곱미터를 평으로 바로 변환합니다. 전용·…</small></a><a href="severance.html"><b>퇴직금 계산기</b><small>입사일·퇴사일과 최근 3개월 급여로 법정 퇴직금 예상액을 계산합니다.…</small></a><a href="loan.html"><b>대출 이자 계산기</b><small>대출금액·금리·기간으로 상환 방식별 월 상환액과 총이자를 비교합니다.…</small></a><a href="percent.html"><b>퍼센트 계산기</b><small>A의 B%는 얼마인지, A는 B의 몇 %인지, A에서 B로 몇 % 올…</small></a></div></div>
+<script>
+const $=s=>document.querySelector(s);const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const num=v=>parseFloat(String(v).replace(/,/g,''))||0;const show=(id,html)=>{const e=$(id);e.innerHTML=html;e.classList.add('on')};
+const d=s=>{const [y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd)};const DAY=86400000;
+const diffDays=(a,b)=>Math.round((d(b)-d(a))/DAY);const fmt=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+document.querySelectorAll('input[type=date][data-today]').forEach(e=>e.value=fmt(new Date()));
+const f=x=>(+x.toFixed(4)).toLocaleString('ko-KR');function c(){const g=i=>num($(i).value);
+$('#r1').textContent='= '+f(g('#a1')*g('#b1')/100);$('#r2').textContent=g('#b2')?'= '+f(g('#a2')/g('#b2')*100)+'%':'-';
+$('#r3').textContent=g('#a3')?(g('#b3')>=g('#a3')?'▲ ':'▼ ')+f(Math.abs((g('#b3')-g('#a3'))/g('#a3')*100))+'%':'-'}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',c));c();</script></div></main>
+<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer></body></html>
