@@ -21,4 +21,6 @@ const tot=num($('#w').value)+num($('#bo').value)*3/12+num($('#an').value)*3/12;c
 if(work<365){show('#r','<b>재직 기간이 1년 미만이면 법정 퇴직금 지급 대상이 아닙니다.</b> (재직 '+work+'일)');return}
 show('#r',`<div class="big">${won(pay)}</div><div class="kv"><span>재직일수</span><b>${work.toLocaleString()}일</b><span>3개월 일수</span><b>${days}일</b>
 <span>1일 평균임금</span><b>${won(avg)}</b></div><p class="note">세전 금액입니다. 1일 평균임금이 통상임금보다 적으면 통상임금으로 계산하며, 퇴직소득세가 공제됩니다.</p>`)}</script></div></main>
-<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer></body></html>
+<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer><div id="ad-slot" style="display:none;max-width:720px;margin:24px auto;text-align:center"></div>
+<script src="ads.js" defer></script>
+</body></html>

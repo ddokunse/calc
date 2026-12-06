@@ -16,4 +16,6 @@ document.querySelectorAll('input[type=date][data-today]').forEach(e=>e.value=fmt
 function c(){const w=num($('#w').value),h=num($('#h').value);const ju=h>=15?Math.min(h,40)/40*8:0;const wk=(h+ju)*w;const mh=Math.round((h+ju)*365/7/12);const mo=mh*w;
 show('#r',`<div class="big">월 ${won(mo)}</div><div class="kv"><span>주휴시간</span><b>${ju.toFixed(1)}시간/주</b><span>주급(주휴 포함)</span><b>${won(wk)}</b>
 <span>월 환산 시간</span><b>${mh}시간</b><span>연봉 환산</span><b>${won(mo*12)}</b></div><p class="note">세전 금액입니다. 주 15시간 이상 근무하고 소정근로일을 개근하면 주휴수당이 생깁니다.</p>`)}</script></div></main>
-<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer></body></html>
+<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer><div id="ad-slot" style="display:none;max-width:720px;margin:24px auto;text-align:center"></div>
+<script src="ads.js" defer></script>
+</body></html>

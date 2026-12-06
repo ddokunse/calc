@@ -18,4 +18,6 @@ const f=x=>(+x.toFixed(4)).toLocaleString('ko-KR');function c(){const g=i=>num($
 $('#r1').textContent='= '+f(g('#a1')*g('#b1')/100);$('#r2').textContent=g('#b2')?'= '+f(g('#a2')/g('#b2')*100)+'%':'-';
 $('#r3').textContent=g('#a3')?(g('#b3')>=g('#a3')?'▲ ':'▼ ')+f(Math.abs((g('#b3')-g('#a3'))/g('#a3')*100))+'%':'-'}
 document.querySelectorAll('input').forEach(e=>e.addEventListener('input',c));c();</script></div></main>
-<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer></body></html>
+<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer><div id="ad-slot" style="display:none;max-width:720px;margin:24px auto;text-align:center"></div>
+<script src="ads.js" defer></script>
+</body></html>

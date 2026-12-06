@@ -19,4 +19,6 @@ let nb=new Date(o.getFullYear(),b.getMonth(),b.getDate());if(nb<o)nb=new Date(o.
 const left=Math.round((nb-o)/DAY);const lived=Math.round((o-b)/DAY);
 show('#r',`<div class="big">만 ${a}세</div><div class="kv"><span>연 나이</span><b>${o.getFullYear()-b.getFullYear()}세</b>
 <span>다음 생일까지</span><b>${left===0?'오늘이 생일입니다':left+'일'}</b><span>살아온 날</span><b>${lived.toLocaleString()}일째</b></div>`)}</script></div></main>
-<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer></body></html>
+<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer><div id="ad-slot" style="display:none;max-width:720px;margin:24px auto;text-align:center"></div>
+<script src="ads.js" defer></script>
+</body></html>

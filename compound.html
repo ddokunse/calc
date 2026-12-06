@@ -17,4 +17,6 @@ document.querySelectorAll('input[type=date][data-today]').forEach(e=>e.value=fmt
 function c(){const P=num($('#p').value),M=num($('#m').value),i=num($('#r').value)/1200,n=Math.round(num($('#y').value)*12);
 const fv=i?P*Math.pow(1+i,n)+M*(Math.pow(1+i,n)-1)/i:P+M*n;const inv=P+M*n;
 show('#o',`<div class="big">${won(fv)}</div><div class="kv"><span>총 투자 원금</span><b>${won(inv)}</b><span>수익</span><b>${won(fv-inv)}</b><span>수익률</span><b>${(inv?(fv/inv-1)*100:0).toFixed(1)}%</b></div><p class="note">월복리, 세전 기준 예시 계산입니다. 실제 수익은 보장되지 않습니다.</p>`)}</script></div></main>
-<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer></body></html>
+<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer><div id="ad-slot" style="display:none;max-width:720px;margin:24px auto;text-align:center"></div>
+<script src="ads.js" defer></script>
+</body></html>

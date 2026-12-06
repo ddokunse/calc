@@ -14,4 +14,6 @@ const diffDays=(a,b)=>Math.round((d(b)-d(a))/DAY);const fmt=x=>x.getFullYear()+'
 document.querySelectorAll('input[type=date][data-today]').forEach(e=>e.value=fmt(new Date()));
 function c(k){const a=num($('#a').value);const sup=k?a:Math.round(a/1.1);const v=k?Math.round(a*0.1):a-sup;
 show('#r',`<div class="kv"><span>공급가액</span><b>${won(sup)}</b><span>부가세</span><b>${won(v)}</b><span>합계</span><b>${won(sup+v)}</b></div>`)}</script></div></main>
-<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer></body></html>
+<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer><div id="ad-slot" style="display:none;max-width:720px;margin:24px auto;text-align:center"></div>
+<script src="ads.js" defer></script>
+</body></html>

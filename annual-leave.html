@@ -17,4 +17,6 @@ function c(){const s=d($('#s').value),o=d($('#o').value);let m=(o.getFullYear()-
 const y=Math.floor(m/12);let txt;if(y<1){txt=`<div class="big">${Math.min(m,11)}일</div><p class="note">입사 1년 미만은 1개월 개근마다 1일씩, 최대 11일이 생깁니다.</p>`}
 else{const n=Math.min(25,15+Math.floor((y-1)/2));txt=`<div class="big">${n}일</div><div class="kv"><span>근속</span><b>${y}년 ${m%12}개월</b></div><p class="note">1년간 80% 이상 출근 시 15일, 3년차부터 2년마다 1일씩 늘어 최대 25일입니다.</p>`}
 show('#r',txt)}</script></div></main>
-<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer></body></html>
+<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer><div id="ad-slot" style="display:none;max-width:720px;margin:24px auto;text-align:center"></div>
+<script src="ads.js" defer></script>
+</body></html>

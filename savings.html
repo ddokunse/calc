@@ -16,4 +16,6 @@ const diffDays=(a,b)=>Math.round((d(b)-d(a))/DAY);const fmt=x=>x.getFullYear()+'
 document.querySelectorAll('input[type=date][data-today]').forEach(e=>e.value=fmt(new Date()));
 function c(){const P=num($('#p').value),r=num($('#r').value)/100,n=Math.round(num($('#n').value)),t=num($('#t').value);const it=P*r/12*n*(n+1)/2;const tax=Math.floor(it*t);
 show('#o',`<div class="big">${won(P*n+it-tax)}</div><div class="kv"><span>원금</span><b>${won(P*n)}</b><span>세전 이자</span><b>${won(it)}</b><span>세금</span><b>${won(tax)}</b></div><p class="note">단리 정기적금 기준입니다.</p>`)}</script></div></main>
-<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer></body></html>
+<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer><div id="ad-slot" style="display:none;max-width:720px;margin:24px auto;text-align:center"></div>
+<script src="ads.js" defer></script>
+</body></html>

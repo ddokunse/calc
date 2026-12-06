@@ -16,4 +16,6 @@ const d=s=>{const [y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd)};c
 const diffDays=(a,b)=>Math.round((d(b)-d(a))/DAY);const fmt=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 document.querySelectorAll('input[type=date][data-today]').forEach(e=>e.value=fmt(new Date()));
 $('#tb').innerHTML='<tr><th align=left>전용면적</th><th align=left>평</th><th align=left>흔한 이름</th></tr>'+[[59,'25평형'],[74,'29~30평형'],[84,'32~34평형'],[101,'38~40평형'],[114,'43~45평형']].map(([m,n])=>`<tr><td>${m}㎡</td><td>${(m*0.3025).toFixed(1)}평</td><td>${n}</td></tr>`).join('')</script></div></main>
-<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer></body></html>
+<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer><div id="ad-slot" style="display:none;max-width:720px;margin:24px auto;text-align:center"></div>
+<script src="ads.js" defer></script>
+</body></html>

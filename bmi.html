@@ -16,4 +16,6 @@ document.querySelectorAll('input[type=date][data-today]').forEach(e=>e.value=fmt
 function c(){const h=num($('#h').value)/100,w=num($('#w').value);const b=w/(h*h);
 const g=b<18.5?'저체중':b<23?'정상':b<25?'비만 전단계(과체중)':b<30?'1단계 비만':b<35?'2단계 비만':'3단계 비만';
 show('#r',`<div class="big">BMI ${b.toFixed(1)}</div><div class="kv"><span>판정</span><b>${g}</b><span>정상 체중 범위</span><b>${(18.5*h*h).toFixed(1)} ~ ${(22.9*h*h).toFixed(1)}kg</b></div><p class="note">대한비만학회 기준(아시아인). 근육량이 많으면 실제보다 높게 나올 수 있습니다.</p>`)}</script></div></main>
-<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer></body></html>
+<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer><div id="ad-slot" style="display:none;max-width:720px;margin:24px auto;text-align:center"></div>
+<script src="ads.js" defer></script>
+</body></html>

@@ -17,4 +17,6 @@ document.querySelectorAll('input[type=date][data-today]').forEach(e=>e.value=fmt
 function c(){const s=d($('#s').value);const e=new Date(s);e.setMonth(e.getMonth()+num($('#k').value));e.setDate(e.getDate()-1);
 const t=new Date();t.setHours(0,0,0,0);const tot=Math.round((e-s)/DAY)+1;const done=Math.max(0,Math.min(tot,Math.round((t-s)/DAY)+1));
 show('#r',`<div class="big">${fmt(e)}</div><div class="kv"><span>남은 날</span><b>${Math.max(0,tot-done)}일</b><span>복무 진행률</span><b>${(done/tot*100).toFixed(1)}%</b><span>전체 복무일</span><b>${tot}일</b></div><p class="note">조기전역·복무 연장 등으로 달라질 수 있으며, 정확한 날짜는 부대에 확인하세요.</p>`)}</script></div></main>
-<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer></body></html>
+<footer><div class="w">모든 계산은 브라우저에서만 처리되며 입력값을 저장하지 않습니다. 결과는 참고용입니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="about.html">소개</a></div></footer><div id="ad-slot" style="display:none;max-width:720px;margin:24px auto;text-align:center"></div>
+<script src="ads.js" defer></script>
+</body></html>
