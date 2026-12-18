@@ -1,7 +1,7 @@
 /* 광고 로더: 아래 값이 비어 있으면 아무 것도 하지 않음 */
 (function(){
   var AD = {
-    socialBar: 'https://bauval.org/14/a29f7e4699d2f8f35489046203eeded5',   // Adsterra Social Bar 스크립트 URL
+    socialBar: '',   // 애드센스 신청 전에 뺌(떠 있는 광고)
     nativeSrc: 'https://bauval.org/21/1f6143a4a5b24595fae428b4e5e8b880',   // Adsterra Native Banner 스크립트 URL
     nativeId:  'container-1f6143a4a5b24595fae428b4e5e8b880'    // Native Banner 컨테이너 id
   };
