@@ -16,13 +16,23 @@ async function shrink(src, w, h, type, q, limit) {
   }
   return [b, w, h];
 }
+/* Reads an image. iPhone HEIC photos need an extra reader in most browsers (heic-to / libheif, LGPL-3.0). */
+let heic;
+async function open(f) {
+  try { return await createImageBitmap(f); } catch (e) {
+    const h = new TextDecoder('latin1').decode(await f.slice(4, 12).arrayBuffer());
+    if (!/^ftyp(hei|hev|mif1|msf1)/.test(h)) throw e;
+    say(T.heic); heic ||= import('https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/csp/heic-to.js').catch(x => { heic = null; throw x; });
+    return createImageBitmap(await (await heic).heicTo({ blob: f, type: 'image/jpeg', quality: .97 }));
+  }
+}
 async function go() {
   if (!files.length) return; const me = ++job; reset();
   const type = $('#fmt').value, q = $('#q').value / 100, max = +$('#mw').value || 0, kb = +$('#kb').value || 0; let bad = 0, a = 0, z = 0;
   for (const [i, f] of files.entries()) {
     say(T.work + ` ${i + 1}/${files.length}`);
     try {
-      const im = await createImageBitmap(f);
+      const im = await open(f);
       if (im.width * im.height > 8e7) throw new Error('big');
       const k = max ? Math.min(1, max / Math.max(im.width, im.height)) : 1;
       const [b, w, h] = await shrink(im, Math.max(1, Math.round(im.width * k)), Math.max(1, Math.round(im.height * k)), type, q, kb * 1000); im.close();
